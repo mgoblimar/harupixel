@@ -10,11 +10,11 @@ requires-python = ">=3.12"
 license = "MIT"
 license-files = ["LICENSE"]
 authors = [{ name = "MacXenix" }]
-dependencies = ["numpy", "Pillow"]
+dependencies = ["numpy", "Pillow>=10.1"]
 dynamic = ["version"]
 
 [project.optional-dependencies]
-dev = ["pyright", "pytest", "ruff"]
+dev = ["jsonschema", "pyright", "pytest", "ruff", "types-jsonschema"]
 
 [project.scripts]
 harupixel = "harupixel.cli:main"
@@ -29,7 +29,7 @@ version = { attr = "harupixel.__version__" }
 where = ["src"]
 
 [tool.setuptools.package-data]
-harupixel = ["rules.json"]
+harupixel = ["endesga-32.hex", "rules.json", "schema.json"]
 
 [tool.ruff]
 target-version = "py312"

@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "harupixel check output",
+  "description": "One report for an image, or a list of reports for a folder.",
+  "oneOf": [
+    { "$ref": "#/$defs/report" },
+    { "type": "array", "items": { "$ref": "#/$defs/report" } }
+  ],
+  "$defs": {
+    "report": {
+      "type": "object",
+      "required": ["harupixel", "image", "kind", "results"],
+      "additionalProperties": false,
+      "properties": {
+        "harupixel": { "type": "string", "description": "The tool's version." },
+        "image": { "type": "string", "description": "The image's file name." },
+        "kind": { "enum": ["sprite", "scene"] },
+        "results": {
+          "type": "array",
+          "description": "Only the checks that flagged something. Empty when none did.",
+          "items": { "$ref": "#/$defs/result" }
+        }
+      }
+    },
+    "result": {
+      "type": "object",
+      "required": ["rule", "level", "check", "flagged", "threshold", "pixels", "message"],
+      "additionalProperties": false,
+      "properties": {
+        "rule": { "type": "string", "pattern": "^[A-Z]{2}-[1-9][0-9]*$" },
+        "level": { "enum": ["MUST", "SHOULD", "MAY"] },
+        "check": { "enum": ["alpha", "scale", "orphans", "off-palette", "colour count"] },
+        "flagged": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "How many pixels are flagged; for colour count, how many colours there are; for scale, always 1."
+        },
+        "threshold": { "type": "integer", "minimum": 0, "description": "Flagged when over this." },
+        "pixels": {
+          "type": "array",
+          "description": "Flagged pixels as [x, y]. Empty when the whole image is flagged.",
+          "items": {
+            "type": "array",
+            "items": { "type": "integer", "minimum": 0 },
+            "minItems": 2,
+            "maxItems": 2
+          }
+        },
+        "message": { "type": "string" },
+        "override": {
+          "type": "string",
+          "description": "The profile's reason for breaking this rule, when it gives one."
+        }
+      }
+    }
+  }
+}
