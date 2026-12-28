@@ -28,6 +28,9 @@ version = { attr = "harupixel.__version__" }
 [tool.setuptools.packages.find]
 where = ["src"]
 
+[tool.setuptools.package-data]
+harupixel = ["rules.json"]
+
 [tool.ruff]
 target-version = "py312"
 

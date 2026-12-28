@@ -1,0 +1,152 @@
+[
+  {
+    "id": "CL-1",
+    "level": "SHOULD",
+    "area": "CL",
+    "text": "A sprite uses only its palette's colours. Every colour on a sprite is in the profile's palette file, which is Endesga 32 by default.",
+    "why": "shared colours tie the artwork together, and stray ones often come from blurring or smudging tools.",
+    "check": "auto (off-palette). Threshold: 0 pixels outside the palette on sprites; scenes keep their own colours",
+    "since": "0.1",
+    "source": "[cure, The Pixel Art Tutorial](https://pixeljoint.com/forum/forum_posts.asp?TID=11299)"
+  },
+  {
+    "id": "CL-2",
+    "level": "SHOULD",
+    "area": "CL",
+    "text": "A sprite keeps to the profile's colour limit. A sprite uses no more colours than the profile allows, which is 16 by default.",
+    "why": "a small palette is easier to control, and each colour change counts for more.",
+    "check": "auto (colour count). Threshold: the profile's limit on sprites; scenes not checked",
+    "since": "0.1",
+    "source": "[cure, The Pixel Art Tutorial](https://pixeljoint.com/forum/forum_posts.asp?TID=11299), for small palettes; [Derek Yu, Pixel Art Tutorial: Basics](https://derekyu.com/makegames/pixelart.html), for 16 as a common size"
+  },
+  {
+    "id": "CS-1",
+    "level": "SHOULD",
+    "area": "CS",
+    "text": "Scale by whole numbers only. Enlarge pixel art by a whole number with nearest-neighbour scaling, such as 200% and not 250%.",
+    "why": "any other scale makes some pixels wider than others or blurs their edges.",
+    "check": "auto (scale). Threshold: the pixel block size is a whole number, on sprites and scenes",
+    "since": "0.1",
+    "source": "[Derek Yu, Pixel Art Tutorial: Basics](https://derekyu.com/makegames/pixelart.html)"
+  },
+  {
+    "id": "CS-2",
+    "level": "SHOULD",
+    "area": "CS",
+    "text": "No half-transparent pixels on sprites. Every pixel of a sprite is either fully solid or fully clear.",
+    "why": "a soft edge is mixed for one background and stands out on another.",
+    "check": "auto (alpha). Threshold: 0 pixels with alpha other than 0 or 255 on sprites; scenes not checked",
+    "since": "0.1",
+    "source": "[Lux, Anti-Aliasing Fundamentals for Pixel Artists](https://pixelparmesan.com/anti-aliasing-fundamentals-for-pixel-artists), which allows them for effects; [Derek Yu, Pixel Art Tutorial: Basics](https://derekyu.com/makegames/pixelart.html)"
+  },
+  {
+    "id": "GN-1",
+    "level": "MUST",
+    "area": "GN",
+    "text": "A model never draws text, flags or signs. Draw words, flags and the writing on signs by hand or by code; a model may draw a blank sign to write on.",
+    "why": "image models get letters and flag details wrong.",
+    "check": "eye",
+    "since": "0.1",
+    "source": "HaruPixel practice"
+  },
+  {
+    "id": "GN-2",
+    "level": "MUST",
+    "area": "GN",
+    "text": "Two interacting characters are drawn separately, then combined. Generate or draw each character alone, then place them together by hand or by code.",
+    "why": "every model tried so far failed to draw two characters interacting.",
+    "check": "eye",
+    "since": "0.1",
+    "source": "HaruPixel practice"
+  },
+  {
+    "id": "GN-3",
+    "level": "MUST",
+    "area": "GN",
+    "text": "Every model, LoRA and training image passes a licence check first. Before using a model, a LoRA or a training image, a person reads its licence and confirms that it allows the planned use; if the licence can't be read, don't use it.",
+    "why": "a licence problem found after release can't be drawn over.",
+    "check": "eye",
+    "since": "0.1",
+    "source": "HaruPixel practice"
+  },
+  {
+    "id": "GN-4",
+    "level": "MUST",
+    "area": "GN",
+    "text": "Generated art is never approved without cleanup, checks and a person's pass. Clean up every generated image, run the checks on it and show both to a person, who alone can pass it.",
+    "why": "raw output often breaks the pixel grid and the palette, and a check can't judge whether the art is good.",
+    "check": "eye",
+    "since": "0.1",
+    "source": "HaruPixel practice"
+  },
+  {
+    "id": "LN-1",
+    "level": "SHOULD",
+    "area": "LN",
+    "text": "No orphan pixels on a sprite. Every pixel touches another pixel of its own colour, except eyes, highlights or a detail the profile names.",
+    "why": "a lone pixel reads as noise at 1x.",
+    "check": "auto (orphans). Threshold: 0 on sprites; scenes not checked",
+    "since": "0.1",
+    "source": "[Pedro Medeiros, Pixel Grimoire #2](https://medium.com/pixel-grimoire/how-to-start-making-pixel-art-2-bcd705cb04d7)"
+  },
+  {
+    "id": "MO-1",
+    "level": "SHOULD",
+    "area": "MO",
+    "text": "Keyframes read on their own before in-betweens are added. Play the keyframes alone and fix them until the motion is clear, then add in-betweens.",
+    "why": "in-betweens can't rescue weak poses, and too many make the motion sluggish.",
+    "check": "eye",
+    "since": "0.1",
+    "source": "[Raymond Schlitter, Pixelblog 8](https://slynyrd.com/blog/2018/8/19/pixelblog-8-intro-to-animation)"
+  },
+  {
+    "id": "OL-1",
+    "level": "SHOULD",
+    "area": "OL",
+    "text": "1 px outline on characters, none on backgrounds. Give each character an outline one pixel wide, and draw backgrounds without outlines.",
+    "why": "the outline separates a character from what is behind it, and that works best when the background has none.",
+    "check": "eye",
+    "since": "0.1",
+    "source": "[Lospec, Pixel art outlines](https://lospec.com/articles/pixel-art-outlines), for outlines on characters; leaving backgrounds without them is HaruPixel practice"
+  },
+  {
+    "id": "RD-1",
+    "level": "SHOULD",
+    "area": "RD",
+    "text": "The sprite reads at 1x on a phone-size preview. At its real size on a phone-size preview, the viewer can tell what the sprite is and can tell touching colours apart.",
+    "why": "art is drawn zoomed in but seen small, where close colours blend into one.",
+    "check": "eye",
+    "since": "0.1",
+    "source": "[Lospec, Pixel art outlines part 2](https://lospec.com/articles/pixel-art-outlines-part-2-using-color), for touching colours at 1x; the phone-size preview is HaruPixel practice"
+  },
+  {
+    "id": "SH-1",
+    "level": "SHOULD",
+    "area": "SH",
+    "text": "Light comes from one side. Choose one main light before shading and keep it for the whole image, at the top left unless the scene says otherwise.",
+    "why": "the light decides where every shadow and highlight goes, and light from above looks natural.",
+    "check": "eye",
+    "since": "0.1",
+    "source": "[Raymond Schlitter, Pixelblog 6](https://www.slynyrd.com/blog/2018/6/15/pixelblog-6-light-and-shadow), who most often lights from the top right or left; the top left default is HaruPixel practice"
+  },
+  {
+    "id": "SH-2",
+    "level": "SHOULD",
+    "area": "SH",
+    "text": "Shadows come from the colour ramp, not black. Shade with a darker colour from the same ramp, shifted in hue, instead of black.",
+    "why": "black divides a form into harsh pieces, and a ramp that only gets darker lacks interest.",
+    "check": "eye",
+    "since": "0.1",
+    "source": "[Derek Yu, Pixel Art Tutorial: Basics](https://derekyu.com/makegames/pixelart.html); [Raymond Schlitter, Pixelblog 1](https://www.slynyrd.com/blog/2018/1/10/pixelblog-1-color-palettes)"
+  },
+  {
+    "id": "TM-1",
+    "level": "SHOULD",
+    "area": "TM",
+    "text": "12 fps by default; cycles of 8, 6 or 4 frames. Animate at 12 frames a second, build walk and run cycles from 8, 6 or 4 frames, and hold each frame longer when a cycle has fewer.",
+    "why": "12 fps balances smooth motion against drawing work, and longer holds keep a shorter cycle at the same speed.",
+    "check": "eye",
+    "since": "0.1",
+    "source": "[Pixel Overload, The secrets to good Pixel Art animation](https://www.youtube.com/watch?v=J1sFBDQt8J0), for 12 fps; Raymond Schlitter, [Pixelblog 8](https://slynyrd.com/blog/2018/8/19/pixelblog-8-intro-to-animation) and [Pixelblog 50](https://www.slynyrd.com/blog/2024/5/24/pixelblog-50-human-walk-cycle), for cycles"
+  }
+]
