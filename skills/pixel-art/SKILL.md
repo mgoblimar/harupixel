@@ -6,7 +6,7 @@ license: MIT
 
 # Pixel art
 
-This skill is a stub. Its rules and the checks in the `harupixel` tool are not built yet, so don't tell the user that art was checked.
+This skill is a stub. Its steps are not written yet. `harupixel check` works; don't tell the user that art was checked unless you ran it.
 
 1. Read the project's `harupixel.toml`, if it has one.
 2. Plan the size, palette and light before drawing.

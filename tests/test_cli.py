@@ -15,12 +15,12 @@ def test_installed_command_shows_help() -> None:
 
     assert result.returncode == 0, result.stderr
     assert "check" in result.stdout
+    assert "preview" in result.stdout
 
 
-def test_check_says_it_is_not_built_and_does_not_pass(
-    capsys: pytest.CaptureFixture[str],
-) -> None:
-    exit_code = main(["check"])
+def test_check_needs_an_image(capsys: pytest.CaptureFixture[str]) -> None:
+    with pytest.raises(SystemExit) as stopped:
+        main(["check"])
 
-    assert capsys.readouterr().out == "not built yet\n"
-    assert exit_code != 0
+    assert stopped.value.code == 2
+    assert capsys.readouterr().out == ""

@@ -7,7 +7,10 @@ Start with the skill that fits the task:
 
 Both skills follow the shared rules in [rulebook/](rulebook/README.md).
 
-The checking tool works from any shell: `harupixel --help`. In this version `harupixel check` only prints "not built yet", so don't report any art as checked.
+The tool works from any shell:
+
+- `harupixel check <png or folder> [--profile harupixel.toml] [--kind sprite|scene] [--out dir]` prints JSON and draws overlays, plus a contact sheet for a folder. It exits with 0 even when it flags something, so read the results. An empty `results` list means that none of the five checks flagged the image, not that a person passed it.
+- `harupixel preview <folder of frames, or strip.png --frames N> [--fps 12] [--scale N] [--out dir]` makes GIFs. It checks nothing.
 
 You propose; only a person passes, fails or accepts a fix.
 
