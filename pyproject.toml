@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "harupixel"
+description = "Checks pixel art against the HaruPixel rulebook"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "MacXenix" }]
+dependencies = ["numpy", "Pillow"]
+dynamic = ["version"]
+
+[project.optional-dependencies]
+dev = ["pyright", "pytest", "ruff"]
+
+[project.scripts]
+harupixel = "harupixel.cli:main"
+
+[project.urls]
+Repository = "https://github.com/mgoblimar/harupixel"
+
+[tool.setuptools.dynamic]
+version = { attr = "harupixel.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pyright]
+include = ["src", "tests", "tools"]
+pythonVersion = "3.12"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

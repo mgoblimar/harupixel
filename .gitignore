@@ -1,0 +1,11 @@
+# Private: never pushed
+docs/private/
+/PLAN.md
+.claude/settings.local.json
+
+# Python
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/

@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -e ".[dev]"
+      - run: ruff check .
+      - run: pyright
+      - run: pytest
+      - run: python tools/build_rules.py --check
+      # TODO: turn this on once the skills-ref install command is confirmed.
+      # agentskills.io/specification shows the validate command but no install command.
+      # - run: skills-ref validate skills/pixel-art
+      # - run: skills-ref validate skills/pixel-animation

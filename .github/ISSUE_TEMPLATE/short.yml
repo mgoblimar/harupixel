@@ -1,0 +1,43 @@
+name: Posted short
+description: What one posted short taught us about the rules
+title: "short: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This repo is public. Attach only art that has already been posted.** No unreleased art, prompts or review verdicts.
+  - type: input
+    id: short
+    attributes:
+      label: Short
+      description: Title or link of the posted short
+    validations:
+      required: true
+  - type: input
+    id: posted-date
+    attributes:
+      label: Posted date
+      placeholder: YYYY-MM-DD
+    validations:
+      required: true
+  - type: input
+    id: rules
+    attributes:
+      label: Rules involved
+      description: Rule IDs, or "none" if no rule covers it
+      placeholder: LN-1, CL-2
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+    validations:
+      required: true
+  - type: textarea
+    id: proposed-change
+    attributes:
+      label: Proposed change
+      description: The rule or check to add, change or retire, or "none"
+    validations:
+      required: true

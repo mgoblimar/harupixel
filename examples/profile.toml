@@ -1,0 +1,13 @@
+# Example project profile. Copy it to your project as harupixel.toml.
+# Nothing reads this file yet; the format may change before 0.1.0.
+
+[palette]
+file = "palettes/endesga-32.hex"  # path to your palette, one hex colour per line
+max_colours_sprite = 16
+
+[sizes]
+giant_to_person = 2.0  # twice as tall when they share a frame
+
+# A SHOULD rule can be overridden with a reason. A MUST rule can't.
+[overrides]
+"LN-1" = "eyes are single pixels by design"
