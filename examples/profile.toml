@@ -1,6 +1,6 @@
 # Example project profile. Copy it to your project as harupixel.toml.
 # Use it with: harupixel check art.png --profile harupixel.toml
-# The format may change before 0.1.0.
+# The format may change while HaruPixel is in 0.x.
 
 [palette]
 file = "palettes/endesga-32.hex"  # path from this file to your palette, one hex colour per line
