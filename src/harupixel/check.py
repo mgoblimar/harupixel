@@ -24,6 +24,7 @@ Point = tuple[int, int]
 SOLID = 255
 DEFAULT_PALETTE = "endesga-32.hex"
 DEFAULT_MAX_COLOURS = 16
+MAX_LONE_PERCENT = 2  # of the visible pixels
 KEEP_SUFFIX = ".keep.png"
 
 # Scale detection: the block sizes to look for, how much of the picture one
@@ -198,9 +199,10 @@ def check_alpha(pixels: Pixels) -> Finding:
 def check_orphans(pixels: Pixels, keep: Mask | None) -> Finding:
     """Pixels with no neighbour of their own colour among the eight around them."""
     height, width = pixels.shape[:2]
+    visible = pixels[..., 3] > 0
     colour = packed_rgb(pixels) << 8 | pixels[..., 3]
     padded = np.pad(colour, 1, constant_values=-1)
-    lone = pixels[..., 3] > 0
+    lone = visible.copy()
     for dy in (0, 1, 2):
         for dx in (0, 1, 2):
             if (dy, dx) != (1, 1):
@@ -208,7 +210,8 @@ def check_orphans(pixels: Pixels, keep: Mask | None) -> Finding:
     if keep is not None:
         lone &= ~keep
     found = points(lone)
-    return Finding(len(found), 0, count(len(found), "lone pixel"), found)
+    threshold = int(visible.sum()) * MAX_LONE_PERCENT // 100
+    return Finding(len(found), threshold, count(len(found), "lone pixel"), found)
 
 
 def check_off_palette(pixels: Pixels, palette: frozenset[str]) -> Finding:

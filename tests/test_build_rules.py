@@ -53,8 +53,7 @@ def test_parses_every_field_of_a_rule() -> None:
     [
         ("LN.md", RULE.replace("- Why: a lone pixel is noise.\n", ""), "rule format"),
         ("LN.md", RULE.replace("SHOULD", "OUGHT"), "rule format"),
-        ("LN.md", RULE.replace("SHOULD", "MUST"), "starts as SHOULD"),
-        ("LN.md", RULE.replace("SHOULD", "MAY"), "starts as SHOULD"),
+        ("LN.md", RULE.replace("SHOULD", "MUST"), "can't be a MUST"),
         ("LN.md", RULE.replace("### LN-1", "## LN-1"), "one title line"),
         ("LN.md", "\ufeff" + RULE, "one title line"),
         ("LN.md", "# LN: Lines\n\n", "one title line"),
@@ -65,6 +64,12 @@ def test_parses_every_field_of_a_rule() -> None:
 def test_rejects_a_broken_rule(file_name: str, text: str, message: str) -> None:
     with pytest.raises(build_rules.RuleError, match=message):
         build_rules.parse_rules({file_name: text})
+
+
+def test_an_auto_check_can_be_demoted_to_may() -> None:
+    [rule] = build_rules.parse_rules({"LN.md": RULE.replace("SHOULD", "MAY")})
+
+    assert rule["level"] == "MAY"
 
 
 def test_build_then_check_finds_no_difference(repo: Path) -> None:
@@ -113,3 +118,4 @@ def test_package_holds_the_15_rules() -> None:
     assert [rule["id"] for rule in rules if rule["check"].startswith("auto")] == [
         *("CL-1", "CL-2", "CS-1", "CS-2", "LN-1"),
     ]
+    assert [rule["id"] for rule in rules if rule["level"] == "MAY"] == ["CL-2"]

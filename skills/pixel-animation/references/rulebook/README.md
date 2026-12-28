@@ -26,9 +26,9 @@ Each rule has an ID and a level in its heading, one sentence that states it, and
 
 - **MUST** is for rules a person checks and that never bend.
 - **SHOULD** is the default. Break it only with a written reason, in the review or in the project's `harupixel.toml`.
-- **MAY** is a technique to try.
+- **MAY** is a technique to try. An automatic check at this level is a hint: look at what it flags, but no reason is needed to leave it.
 
-Every automatic check starts as a SHOULD. It can become a MUST only after it has proved itself on real art.
+Every automatic check starts as a SHOULD. It can become a MUST only after it has proved itself on real art, and it drops to MAY when it flags too much good art.
 
 The agent proposes; only a person passes, fails or accepts a fix. A person's Pass overrides a failed rule.
 

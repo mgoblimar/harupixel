@@ -37,8 +37,8 @@ def parse_rule(block: str, file_name: str) -> dict[str, str]:
     rule = match.groupdict()
     if rule["area"] != Path(file_name).stem:
         raise RuleError(f"{file_name}: rule of another area: {heading}")
-    if rule["check"].startswith("auto") and rule["level"] != "SHOULD":
-        raise RuleError(f"{file_name}: an auto check starts as SHOULD: {heading}")
+    if rule["check"].startswith("auto") and rule["level"] == "MUST":
+        raise RuleError(f"{file_name}: an auto check can't be a MUST: {heading}")
     title = rule["title"][0].upper() + rule["title"][1:]
     return {
         "id": rule["id"],
