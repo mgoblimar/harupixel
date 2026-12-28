@@ -6,7 +6,7 @@ license: MIT
 
 # Pixel animation
 
-This skill is a stub. Its rules and the checks in the `harupixel` tool are not built yet, so don't tell the user that frames were checked.
+This skill is a stub. Its steps are not written yet. `harupixel check` works on single frames; motion has no checks, so don't tell the user that motion was checked.
 
 1. Pick the method: a code-drawn rig first, generated frames second, or a mix.
 2. Block the keyframes and make sure the motion reads from them alone.

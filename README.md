@@ -10,7 +10,7 @@ The agent proposes; only a person passes, fails or accepts a fix.
 
 ## Status
 
-Version 0.1 is in progress. The rulebook has its first 15 rules, but both skills are still stubs and `harupixel check` only prints "not built yet".
+Version 0.1 is in progress. The rulebook has its first 15 rules, `harupixel check` runs five checks and `harupixel preview` turns frames into GIFs. Both skills are still stubs.
 
 Version 0.1 is small on purpose: 10-15 rules and five checks, used on real work before anything else is added.
 
