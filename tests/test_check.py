@@ -100,6 +100,21 @@ def test_pixels_are_x_then_y() -> None:
     assert result.finding.message == "4 lone pixels"
 
 
+@pytest.mark.parametrize("canvas", [10, 40])
+def test_lone_pixels_are_flagged_only_over_2_percent_of_the_visible_ones(
+    canvas: int,
+) -> None:
+    image = Image.new("RGBA", (canvas, canvas))
+    image.paste(RED, (0, 0, 10, 10))
+    image.putpixel((1, 1), BLUE)
+    image.putpixel((4, 4), BLUE)
+    assert check(image) == []
+
+    image.putpixel((7, 7), BLUE)
+    finding = only(check(image)).finding
+    assert (finding.flagged, finding.threshold) == (3, 2)
+
+
 def test_a_diagonal_neighbour_is_enough() -> None:
     image = Image.new("RGBA", (6, 6), RED)
     image.putpixel((2, 2), BLUE)
@@ -122,6 +137,7 @@ def test_colour_limit_is_the_last_number_allowed() -> None:
     assert check(image, Profile(palette, max_colours=5)) == []
     result = only(check(image, Profile(palette, max_colours=4)))
     assert (result.finding.flagged, result.finding.threshold) == (5, 4)
+    assert result.level == "MAY"
 
 
 def test_colours_under_clear_pixels_do_not_count() -> None:
@@ -252,7 +268,7 @@ def test_one_image_prints_the_planned_json(
                 "level": "SHOULD",
                 "check": "orphans",
                 "flagged": 4,
-                "threshold": 0,
+                "threshold": 3,
                 "message": "4 lone pixels",
             }
         ],
@@ -282,15 +298,18 @@ def test_folder_prints_a_list_and_writes_a_sheet(
 def test_keep_mask_skips_the_lone_pixels_it_marks(
     art: Path, tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    EXAMPLES["ln-1-bad"]().save(art / "hero.png")
-    mask = Image.new("L", (16, 16))
-    mask.putpixel((8, 6), 255)
+    image = Image.new("RGBA", (6, 6), RED)
+    image.putpixel((1, 1), BLUE)
+    image.putpixel((4, 4), BLUE)
+    image.save(art / "hero.png")
+    mask = Image.new("L", (6, 6))
+    mask.putpixel((1, 1), 255)
     mask.save(art / "hero.keep.png")
 
     main(["check", str(art / "hero.png"), "--out", str(tmp_path / "out")])
 
     pixels = json.loads(capsys.readouterr().out)["results"][0]["pixels"]
-    assert sorted(pixels) == [[3, 8], [6, 9], [11, 5]]
+    assert pixels == [[4, 4]]
 
 
 def test_bad_input_is_an_error_and_not_a_pass(
@@ -358,7 +377,7 @@ def test_a_large_batch_goes_on_more_than_one_sheet(art: Path, tmp_path: Path) ->
 
 def test_sheet_still_shows_the_box_on_a_large_image(art: Path, tmp_path: Path) -> None:
     for x in (300, 301, 302, 303, 511):
-        image = Image.new("RGBA", (1024, 1024), RED)
+        image = Image.new("RGBA", (1024, 1024))
         image.putpixel((x, 77), BLUE)
         image.save(art / "large.png")
         item = SheetItem(art / "large.png", "large", check(image))

@@ -11,7 +11,7 @@
   },
   {
     "id": "CL-2",
-    "level": "SHOULD",
+    "level": "MAY",
     "area": "CL",
     "text": "A sprite keeps to the profile's colour limit. A sprite uses no more colours than the profile allows, which is 16 by default.",
     "why": "a small palette is easier to control, and each colour change counts for more.",
@@ -85,7 +85,7 @@
     "area": "LN",
     "text": "No orphan pixels on a sprite. Every pixel touches another pixel of its own colour, except eyes, highlights or a detail the profile names.",
     "why": "a lone pixel reads as noise at 1x.",
-    "check": "auto (orphans). Threshold: 0 on sprites; scenes not checked",
+    "check": "auto (orphans). Threshold: over 2% of the visible pixels on sprites; scenes not checked",
     "since": "0.1",
     "source": "[Pedro Medeiros, Pixel Grimoire #2](https://medium.com/pixel-grimoire/how-to-start-making-pixel-art-2-bcd705cb04d7)"
   },
