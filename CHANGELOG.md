@@ -6,6 +6,10 @@ While HaruPixel is in 0.x, any rule change is a minor version, and its entry nam
 
 ## [Unreleased]
 
+### Changed
+
+- Both skills: every character and prop, new or reused, is checked alone as a sprite before the first preview, because `--kind scene` runs only the scale check.
+
 ## [0.1.0] - 2026-12-28
 
 ### Added
