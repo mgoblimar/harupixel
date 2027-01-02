@@ -75,6 +75,8 @@ Do this before the first preview of a video or scene, and again for anything you
    harupixel check sprites/hero/ --profile harupixel.toml --out harupixel-out/sprites/hero
    ```
 
+   If the profile has an `[accepted.hero]` table, add `--sprite hero`, so CL-1 flags only colours the person hasn't accepted yet. Report those as new. Only the person adds to that table.
+
 4. Fix each flag or write the reason you left it. "It was already in the old sprite" says where a flag comes from; the person still decides whether it stays.
 
 If something on the list wasn't checked, name it when you show the preview.

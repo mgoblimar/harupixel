@@ -15,6 +15,16 @@
         "harupixel": { "type": "string", "description": "The tool's version." },
         "image": { "type": "string", "description": "The image's file name." },
         "kind": { "enum": ["sprite", "scene"] },
+        "accepted": {
+          "type": "object",
+          "description": "Whose accepted colours were left out of off-palette, when --sprite was given.",
+          "required": ["sprite", "reason"],
+          "additionalProperties": false,
+          "properties": {
+            "sprite": { "type": "string" },
+            "reason": { "type": "string", "description": "The profile's reason for accepting them." }
+          }
+        },
         "results": {
           "type": "array",
           "description": "Only the checks that flagged something. Empty when none did.",
@@ -47,6 +57,11 @@
           }
         },
         "message": { "type": "string" },
+        "colours": {
+          "type": "array",
+          "description": "For off-palette, each colour outside the palette, as lower-case hex.",
+          "items": { "type": "string", "pattern": "^[0-9a-f]{6}$" }
+        },
         "override": {
           "type": "string",
           "description": "The profile's reason for breaking this rule, when it gives one."

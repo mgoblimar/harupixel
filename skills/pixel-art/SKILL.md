@@ -20,7 +20,7 @@ It needs Python 3.12 or newer. Skip this if `harupixel --version` already prints
 
 ## 2. Read the project's profile
 
-Look for `harupixel.toml` in the project. It sets the palette file, the colour limit for sprites, size ratios between characters, and the rules the project overrides, each with a reason. Pass it to every check with `--profile`.
+Look for `harupixel.toml` in the project. It sets the palette file, the colour limit for sprites, size ratios between characters, and the rules the project overrides, each with a reason. Pass it to every check with `--profile`. It may also hold colours that the person accepted for one sprite, under `[accepted.<sprite>]`; add `--sprite <sprite>` when you check that sprite. Never add or change an accepted entry without the person's word: show the new colours from the CL-1 result first.
 
 Without one, the tool uses the Endesga 32 palette and a limit of 16 colours. Tell the person that these are the defaults.
 

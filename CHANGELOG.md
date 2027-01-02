@@ -6,6 +6,11 @@ While HaruPixel is in 0.x, any rule change is a minor version, and its entry nam
 
 ## [Unreleased]
 
+### Added
+
+- `[accepted.<sprite>]` in `harupixel.toml` keeps the colours outside the palette that a person accepted for one sprite, with a reason. `harupixel check --sprite <sprite>` then flags only other colours (CL-1). The other checks don't change.
+- The off-palette result lists its `colours`, and the report names the `accepted` entry it used.
+
 ### Changed
 
 - Both skills: every character and prop, new or reused, is checked alone as a sprite before the first preview, because `--kind scene` runs only the scale check.

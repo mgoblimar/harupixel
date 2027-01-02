@@ -44,6 +44,11 @@ def build_parser() -> argparse.ArgumentParser:
         help="a harupixel.toml (default: Endesga 32, 16 colours)",
     )
     check.add_argument("--kind", choices=("sprite", "scene"), default="sprite")
+    check.add_argument(
+        "--sprite",
+        metavar="NAME",
+        help="also allow the colours in the profile's [accepted.NAME]",
+    )
     check.set_defaults(run=run_check)
 
     preview = commands.add_parser(
@@ -84,6 +89,13 @@ def run_check(args: argparse.Namespace) -> None:
     if out.resolve() == (path if is_folder else path.parent).resolve():
         raise HaruPixelError("--out must be another folder than the art's own")
     profile = load_profile(args.profile) if args.profile else default_profile()
+    accepted = None
+    if args.sprite is not None:
+        if args.kind == "scene":
+            raise HaruPixelError("--sprite can't be used with --kind scene")
+        profile = profile.for_sprite(args.sprite)
+        reason = profile.accepted[args.sprite].reason
+        accepted = {"sprite": args.sprite, "reason": reason}
 
     images = find_images(path)
     reports: list[str] = []
@@ -95,7 +107,8 @@ def run_check(args: argparse.Namespace) -> None:
             out.mkdir(parents=True, exist_ok=True)
             name = f"{image.stem}-overlay.png" if is_folder else "overlay.png"
             draw_overlay(open_rgba(image), results).save(out / name)
-            reports.append(json.dumps(report(image.name, args.kind, results)))
+            printed = report(image.name, args.kind, results, accepted)
+            reports.append(json.dumps(printed))
             yield SheetItem(image, image.name, results)
 
     if is_folder:
