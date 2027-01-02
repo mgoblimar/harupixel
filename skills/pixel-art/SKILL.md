@@ -20,7 +20,7 @@ It needs Python 3.12 or newer. Skip this if `harupixel --version` already prints
 
 ## 2. Read the project's profile
 
-Look for `harupixel.toml` in the project. It sets the palette file, the colour limit for sprites, size ratios between characters, and the rules the project overrides, each with a reason. Pass it to every check with `--profile`.
+Look for `harupixel.toml` in the project. It sets the palette file, the colour limit for sprites, size ratios between characters, and the rules the project overrides, each with a reason. Pass it to every check with `--profile`. It may also hold colours that the person accepted for one sprite, under `[accepted.<sprite>]`; add `--sprite <sprite>` when you check that sprite. Never add or change an accepted entry without the person's word: show the new colours from the CL-1 result first.
 
 Without one, the tool uses the Endesga 32 palette and a limit of 16 colours. Tell the person that these are the defaults.
 
@@ -79,7 +79,7 @@ Do this before you show anything:
    harupixel check hero.png --profile harupixel.toml --out harupixel-out
    ```
 
-   Leave out `--profile` if there is none. Add `--kind scene` for a background or full scene. Give a folder instead of a file to check a batch and get a contact sheet. `--out` can't be the art's own folder.
+   Leave out `--profile` if there is none. Add `--kind scene` for a background or full scene; it runs only the scale check (CS-1), so also check each character and prop in the scene alone, as a sprite, reused ones included. Give a folder instead of a file to check a batch and get a contact sheet. `--out` can't be the art's own folder.
 
 2. Read the JSON. The command exits with 0 even when it flags something. Exit code 2 means that it couldn't read the input, so nothing was checked.
 3. Open the picture and `overlay.png`, or `sheet.png` for a batch, and look at them yourself. The tool runs only five checks. Judge the light, the outline and whether it reads at 1x by eye.

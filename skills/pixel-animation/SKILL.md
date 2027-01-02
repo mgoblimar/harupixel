@@ -63,6 +63,26 @@ A loop's last frame leads into the first. Don't repeat the first frame at the en
 
 ## 6. Check your own work first
 
+### Every character and prop, as a sprite
+
+Do this before the first preview of a video or scene, and again for anything you redraw or recolour later. Whole frames can't stand in for it: `--kind scene` runs only the scale check (CS-1) and skips lone pixels, palette, colour count and alpha.
+
+1. List every character and prop that appears, **new or reused**. Art that was approved for an earlier piece still goes on the list.
+2. Save each one alone at its own 1x, on a clear background, in a folder of its own. For a rig or anything drawn by code, save the key poses from the same code that draws the frames. If something is drawn at 2x in the scene, save it at 1x.
+3. Run the check on each folder, without `--kind scene`:
+
+   ```sh
+   harupixel check sprites/hero/ --profile harupixel.toml --out harupixel-out/sprites/hero
+   ```
+
+   If the profile has an `[accepted.hero]` table, add `--sprite hero`, so CL-1 flags only colours the person hasn't accepted yet. Report those as new. Only the person adds to that table.
+
+4. Fix each flag or write the reason you left it. "It was already in the old sprite" says where a flag comes from; the person still decides whether it stays.
+
+If something on the list wasn't checked, name it when you show the preview.
+
+### The frames
+
 Do this before you show anything:
 
 1. Save each frame as a PNG at 1x, numbered, in a folder of its own. Then run:
@@ -72,7 +92,7 @@ Do this before you show anything:
    harupixel preview frames/ --fps 12 --scale 4 --out harupixel-out/preview
    ```
 
-   Leave out `--profile` if there is none. Use the project's export scale for `--scale`. `check` needs a folder of frames; if you have a strip, cut it up first. `preview` also takes a strip, with `--frames N`.
+   Leave out `--profile` if there is none. Add `--kind scene` to `check` if the frames are whole scenes with a background. Use the project's export scale for `--scale`. `check` needs a folder of frames; if you have a strip, cut it up first. `preview` also takes a strip, with `--frames N`.
 
    `preview` shows every frame for the same time. If any frame is held, copy the frames to a preview folder, repeat the held ones as [references/timing.md](references/timing.md) explains, and run `preview` on that folder instead. Otherwise the GIF has the wrong timing.
 
@@ -97,11 +117,12 @@ A **SHOULD** flag (CS-1, CS-2, LN-1, CL-1) is fixed or gets a written reason. A 
 Show all of this together:
 
 - the GIF at 1x and at the export scale
-- the contact sheet
+- the contact sheet, and the sheet for each character and prop
+- the sprite list: what was checked, and what wasn't
 - one line for each flag you left, with the reason; group the same flag across frames, such as `LN-1, frames 3 to 5: sparks, drawn on purpose`
 - the frame count, the fps and which frames are held
 
-Ask them to judge the motion at both sizes, then to pass or fail it. Never say that the animation passed. "The tool flagged nothing in the single frames" is as far as you can go, and it isn't a pass.
+Ask them to judge the motion at both sizes, then to pass or fail it. Never say that the animation passed. "The tool flagged nothing in the single frames" is as far as you can go, and it isn't a pass. If the frames ran as scenes, say that only their scale was checked.
 
 ## Rules
 

@@ -4,7 +4,7 @@ import json
 import math
 import tomllib
 from collections.abc import Callable, Mapping, Sequence
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from importlib import resources
 from pathlib import Path
 from typing import Any, Literal
@@ -40,10 +40,25 @@ class HaruPixelError(ValueError):
 
 
 @dataclass(frozen=True)
+class Accepted:
+    """Colours outside the palette that a person accepted for one sprite."""
+
+    colours: frozenset[str]
+    reason: str
+
+
+@dataclass(frozen=True)
 class Profile:
     palette: frozenset[str]
     max_colours: int = DEFAULT_MAX_COLOURS
     overrides: Mapping[str, str] = field(default_factory=dict)
+    accepted: Mapping[str, Accepted] = field(default_factory=dict)
+
+    def for_sprite(self, name: str) -> "Profile":
+        """The same profile, with this sprite's accepted colours in the palette."""
+        if name not in self.accepted:
+            raise HaruPixelError(f"the profile has no [accepted.{name}]")
+        return replace(self, palette=self.palette | self.accepted[name].colours)
 
 
 @dataclass(frozen=True)
@@ -54,6 +69,7 @@ class Finding:
     threshold: int
     message: str
     pixels: tuple[Point, ...] = ()
+    colours: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -66,6 +82,8 @@ class Result:
 
     def to_json(self) -> dict[str, Any]:
         reason = {} if self.override is None else {"override": self.override}
+        strays = self.finding.colours
+        colours = {"colours": list(strays)} if strays else {}
         return {
             "rule": self.rule,
             "level": self.level,
@@ -74,6 +92,7 @@ class Result:
             "threshold": self.finding.threshold,
             "pixels": [list(point) for point in self.finding.pixels],
             "message": self.finding.message,
+            **colours,
             **reason,
         }
 
@@ -120,6 +139,25 @@ def read_overrides(table: object, name: str) -> dict[str, str]:
     return dict(table)
 
 
+def read_accepted(table: object, name: str) -> dict[str, Accepted]:
+    if not isinstance(table, dict):
+        raise HaruPixelError(f"{name}: [accepted] must be a table")
+    accepted: dict[str, Accepted] = {}
+    for sprite, entry in table.items():
+        where = f"{name}: [accepted.{sprite}]"
+        if not isinstance(entry, dict):
+            raise HaruPixelError(f"{where} must be a table")
+        colours, reason = entry.get("colours"), entry.get("reason")
+        if not isinstance(colours, list) or not all(
+            isinstance(colour, str) for colour in colours
+        ):
+            raise HaruPixelError(f"{where} needs a list of hex colours")
+        if not isinstance(reason, str) or not reason.strip():
+            raise HaruPixelError(f"{where} needs a reason")
+        accepted[sprite] = Accepted(parse_palette("\n".join(colours), where), reason)
+    return accepted
+
+
 def load_profile(path: Path) -> Profile:
     """Read a harupixel.toml. Its palette path is relative to its own folder."""
     try:
@@ -139,7 +177,12 @@ def load_profile(path: Path) -> Profile:
     limit = table.get("max_colours_sprite", DEFAULT_MAX_COLOURS)
     if type(limit) is not int or limit < 1:
         raise HaruPixelError(f"{path}: max_colours_sprite must be 1 or more")
-    return Profile(palette, limit, read_overrides(data.get("overrides", {}), str(path)))
+    return Profile(
+        palette,
+        limit,
+        read_overrides(data.get("overrides", {}), str(path)),
+        read_accepted(data.get("accepted", {}), str(path)),
+    )
 
 
 # --- images ------------------------------------------------------------------
@@ -222,7 +265,7 @@ def check_off_palette(pixels: Pixels, palette: frozenset[str]) -> Finding:
         f"{count(len(found), 'pixel')} in {count(len(strays), 'colour')} "
         "outside the palette"
     )
-    return Finding(len(found), 0, message, found)
+    return Finding(len(found), 0, message, found, tuple(f"{c:06x}" for c in strays))
 
 
 def check_colour_count(pixels: Pixels, limit: int) -> Finding:
@@ -388,10 +431,16 @@ def check_file(path: Path, profile: Profile, kind: Kind) -> list[Result]:
     return run_checks(image, profile, kind, read_keep_mask(path, image.size))
 
 
-def report(name: str, kind: Kind, results: list[Result]) -> dict[str, Any]:
+def report(
+    name: str,
+    kind: Kind,
+    results: list[Result],
+    accepted: Mapping[str, str] | None = None,
+) -> dict[str, Any]:
     return {
         "harupixel": __version__,
         "image": name,
         "kind": kind,
+        **({} if accepted is None else {"accepted": dict(accepted)}),
         "results": [result.to_json() for result in results],
     }

@@ -12,3 +12,9 @@ giant_to_person = 2.0  # twice as tall when they share a frame
 # A SHOULD rule can be overridden with a reason. A MUST rule can't.
 [overrides]
 "LN-1" = "eyes are single pixels by design"
+
+# Colours outside the palette that a person accepted for one sprite. Any other
+# colour is still flagged. Use it with: harupixel check lola.png --sprite lola
+[accepted.lola]
+colours = ["c68642", "8d5524"]
+reason = "her skin colours, accepted on 2027-01-02"
